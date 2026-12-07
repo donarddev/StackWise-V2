@@ -7,7 +7,7 @@
 
 <div {{ $attributes->merge(['class' => 'space-y-2']) }}>
     <div class="flex items-center justify-between gap-3">
-        <label for="{{ $name }}" class="block text-sm font-medium text-slate-100">
+        <label for="{{ $name }}" class="ui-label">
             {{ $label }}
             @if ($required)
                 <span class="ml-1 text-emerald-300">*</span>

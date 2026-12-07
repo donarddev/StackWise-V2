@@ -10,6 +10,7 @@
                     :badge="$pageHeader['badge']"
                     :title="$pageHeader['title']"
                     :description="$pageHeader['description']"
+                    icon="clipboard"
                 />
 
                 @if ($errors->any())
@@ -23,13 +24,13 @@
                         <x-ui.form-section-card :step="$section['step']" :title="$section['title']" :description="$section['description']">
                             @if (isset($section['summary']))
                                 <div class="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)] lg:items-center">
-                                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+                                    <div class="ui-inset">
                                         <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">Summary</p>
                                         <h3 class="mt-2 text-xl font-semibold text-white">{{ $section['summary']['title'] }}</h3>
                                         <p class="mt-3 text-sm leading-7 text-slate-300">{{ $section['summary']['description'] }}</p>
                                     </div>
 
-                                    <div class="rounded-3xl border border-emerald-400/15 bg-emerald-400/10 p-5 text-sm leading-7 text-emerald-100">
+                                    <div class="ui-inset border-emerald-400/30 bg-emerald-400/10 p-5 text-sm leading-7 text-emerald-100">
                                         This final report is designed to be readable in class, shareable with teammates, and easy to revisit later.
                                     </div>
                                 </div>
@@ -94,7 +95,7 @@
             </div>
 
             <aside class="space-y-6 lg:sticky lg:top-6">
-                <div class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/30 ring-1 ring-inset ring-white/5">
+                <div class="ui-card">
                     <div class="space-y-4">
                         <div class="space-y-2">
                             <x-ui.badge tone="teal">Guidance panel</x-ui.badge>
@@ -110,7 +111,7 @@
                     </div>
                 </div>
 
-                <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/50 p-6 shadow-2xl shadow-slate-950/30 ring-1 ring-inset ring-white/5">
+                <div class="ui-card">
                     <div class="space-y-4">
                         <x-ui.badge tone="emerald">Submission flow</x-ui.badge>
                         <h3 class="text-xl font-semibold text-white">Before you submit</h3>

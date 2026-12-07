@@ -9,12 +9,11 @@
     </header>
 
     @if (session('status') == 'verification-link-sent')
-        <div
-            class="mb-6 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-sm font-medium text-emerald-200"
-            role="status"
-        >
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-        </div>
+        <x-ui.alert
+            class="mb-6"
+            type="success"
+            :message="__('A new verification link has been sent to the email address you provided during registration.')"
+        />
     @endif
 
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -29,7 +28,7 @@
             @csrf
             <button
                 type="submit"
-                class="w-full text-center text-sm text-slate-400 underline-offset-4 transition hover:text-emerald-300 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:ring-offset-2 focus:ring-offset-slate-900 rounded sm:w-auto"
+                class="ui-button ui-button-secondary w-full sm:w-auto"
             >
                 {{ __('Log Out') }}
             </button>

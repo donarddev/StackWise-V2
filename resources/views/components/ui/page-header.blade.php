@@ -2,11 +2,21 @@
     'badge' => null,
     'title',
     'description' => null,
+    'icon' => null,
 ])
 
-<header {{ $attributes->merge(['class' => 'space-y-5']) }}>
-    @if ($badge)
-        <x-ui.badge tone="teal">{{ $badge }}</x-ui.badge>
+<header {{ $attributes->merge(['class' => 'group space-y-5']) }}>
+    @if ($badge || $icon)
+        <div class="flex items-center gap-3">
+            @if ($icon)
+                <span class="sw-icon-tile">
+                    <x-ui.icon :name="$icon" />
+                </span>
+            @endif
+            @if ($badge)
+                <x-ui.badge tone="teal">{{ $badge }}</x-ui.badge>
+            @endif
+        </div>
     @endif
 
     <div class="space-y-4">

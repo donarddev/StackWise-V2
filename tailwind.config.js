@@ -14,6 +14,16 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            borderRadius: {
+                control: '0.75rem',
+                card: '1rem',
+            },
+            boxShadow: {
+                panel: '0 12px 32px -18px rgba(2, 6, 23, 0.85)',
+            },
+            transitionDuration: {
+                DEFAULT: '200ms',
+            },
         },
     },
 

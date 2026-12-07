@@ -23,30 +23,31 @@
         ['label' => 'Chatbot', 'route' => 'chatbot.index', 'active' => ['chatbot.index']],
     ];
 
-    $linkBase = 'rounded-full px-4 py-2 text-sm transition';
-    $linkActive = 'bg-white text-slate-950';
-    $linkIdle = 'text-slate-300 hover:bg-white/10 hover:text-white';
+    $linkBase = 'ui-nav-link';
+    $linkActive = 'ui-nav-link-active';
+    $linkIdle = '';
 
-    $authGenerate = 'rounded-full bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-200 ring-1 ring-inset ring-emerald-400/25 transition hover:bg-emerald-400/15 hover:text-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-400/35 focus:ring-offset-2 focus:ring-offset-slate-950';
-    $guestLogin = 'rounded-full border border-white/15 bg-transparent px-4 py-2 text-sm text-slate-200 transition hover:border-emerald-400/50 hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 focus:ring-offset-2 focus:ring-offset-slate-950';
-    $guestRegister = 'rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:from-emerald-300 hover:to-teal-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/60 focus:ring-offset-2 focus:ring-offset-slate-950';
+    $guestLogin = 'ui-button ui-button-secondary';
+    $guestRegister = 'ui-button ui-button-primary';
 @endphp
 
 <header
     x-data="{ open: false, userMenuOpen: false, showLogoutModal: false }"
     @keydown.escape.window="showLogoutModal = false"
-    class="relative z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur"
+    class="relative z-50 border-b border-slate-700 bg-slate-950/90"
 >
     <div class="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between gap-4">
-            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" class="flex items-center gap-3">
-                <img
-                    src="{{ asset('images/StackWise_Logo.png') }}"
-                    alt="StackWise AI Logo"
-                    class="h-12 w-12 shrink-0 object-contain"
-                    width="48"
-                    height="48"
-                />
+            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" class="group flex items-center gap-3">
+                <span class="sw-icon-tile h-12 w-12 border-transparent bg-transparent">
+                    <img
+                        src="{{ asset('images/StackWise_Logo.png') }}"
+                        alt="StackWise AI Logo"
+                        class="sw-icon-float h-12 w-12 shrink-0 object-contain"
+                        width="48"
+                        height="48"
+                    />
+                </span>
                 <div>
                     <p class="text-sm font-semibold tracking-wide text-white">StackWise AI</p>
                     <p class="text-xs text-slate-400">Tech stack decision support system</p>
@@ -55,7 +56,7 @@
 
             <button
                 type="button"
-                class="inline-flex items-center rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white md:hidden"
+                class="ui-button ui-button-secondary md:hidden"
                 @click="open = ! open"
                 :aria-expanded="open.toString()"
                 aria-label="Toggle navigation"
@@ -68,19 +69,14 @@
                     @foreach ($authItems as $item)
                         @php
                             $isActive = request()->routeIs(...$item['active']);
+                            $isGenerate = $item['route'] === 'recommendation.create';
                         @endphp
-                        @if ($item['route'] === 'recommendation.create' && ! $isActive)
-                            <a href="{{ route($item['route']) }}" class="{{ $authGenerate }}">
-                                {{ $item['label'] }}
-                            </a>
-                        @else
-                            <a
-                                href="{{ route($item['route']) }}"
-                                class="{{ $linkBase }} {{ $isActive ? $linkActive : $linkIdle }}"
-                            >
-                                {{ $item['label'] }}
-                            </a>
-                        @endif
+                        <a
+                            href="{{ route($item['route']) }}"
+                            class="{{ $isGenerate ? 'ui-nav-link ui-nav-generate' : $linkBase.' '.($isActive ? $linkActive : $linkIdle) }}"
+                        >
+                            {{ $item['label'] }}
+                        </a>
                     @endforeach
 
                     <form x-ref="logoutForm" method="POST" action="{{ route('logout') }}" class="hidden">
@@ -90,7 +86,7 @@
                     <div class="relative">
                         <button
                             type="button"
-                            class="group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/10"
+                            class="ui-nav-link gap-3"
                             @click="userMenuOpen = ! userMenuOpen"
                             :aria-expanded="userMenuOpen.toString()"
                             aria-label="Open user menu"
@@ -109,9 +105,9 @@
                             x-show="userMenuOpen"
                             x-cloak
                             @click.away="userMenuOpen = false"
-                            class="absolute right-0 mt-3 w-72 overflow-hidden rounded-3xl border border-white/10 bg-slate-900/95 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 backdrop-blur"
+                            class="ui-card absolute right-0 mt-3 w-72 overflow-hidden p-0"
                         >
-                            <div class="flex items-center gap-3 border-b border-white/10 px-4 py-4">
+                            <div class="flex items-center gap-3 border-b border-slate-700 px-4 py-4">
                                 <x-ui.user-avatar :name="auth()->user()->name" size="md" />
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-semibold text-white">{{ auth()->user()->name }}</p>
@@ -128,21 +124,21 @@
                             </div>
 
                             <div class="p-2">
-                                <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-2xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">
+                                <a href="{{ route('profile.edit') }}" class="ui-nav-link">
                                     <span class="text-slate-400">Profile</span>
                                 </a>
-                                <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-2xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">
+                                <a href="{{ route('profile.edit') }}" class="ui-nav-link">
                                     <span class="text-slate-400">Settings</span>
                                 </a>
-                                <a href="{{ route('recommendation.history') }}" class="flex items-center gap-3 rounded-2xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">
+                                <a href="{{ route('recommendation.history') }}" class="ui-nav-link">
                                     <span class="text-slate-400">Recommendation History</span>
                                 </a>
                             </div>
 
-                            <div class="border-t border-white/10 p-2">
+                            <div class="border-t border-slate-700 p-2">
                                 <button
                                     type="button"
-                                    class="w-full rounded-2xl px-3 py-2 text-left text-sm font-semibold text-rose-200 transition hover:bg-rose-500/15"
+                                    class="ui-button ui-button-danger w-full"
                                     @click="userMenuOpen = false; showLogoutModal = true"
                                 >
                                     Logout
@@ -183,7 +179,7 @@
 
         @auth
             <nav x-show="open" x-cloak class="mt-4 grid gap-2 md:hidden">
-                <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-4">
+                <div class="ui-card">
                     <div class="flex items-center gap-3">
                         <x-ui.user-avatar :name="auth()->user()->name" size="md" />
                         <div class="min-w-0">
@@ -193,10 +189,10 @@
                         </div>
                     </div>
                     <div class="mt-3 grid gap-2 sm:grid-cols-2">
-                        <a href="{{ route('profile.edit') }}" class="rounded-2xl border border-white/10 px-4 py-2 text-sm text-slate-200 transition hover:bg-white/10">
+                        <a href="{{ route('profile.edit') }}" class="ui-nav-link">
                             Profile
                         </a>
-                        <a href="{{ route('recommendation.history') }}" class="rounded-2xl border border-white/10 px-4 py-2 text-sm text-slate-200 transition hover:bg-white/10">
+                        <a href="{{ route('recommendation.history') }}" class="ui-nav-link">
                             History
                         </a>
                     </div>
@@ -205,22 +201,14 @@
                 @foreach ($authItems as $item)
                     @php
                         $isActive = request()->routeIs(...$item['active']);
+                        $isGenerate = $item['route'] === 'recommendation.create';
                     @endphp
-                    @if ($item['route'] === 'recommendation.create' && ! $isActive)
-                        <a
-                            href="{{ route($item['route']) }}"
-                            class="rounded-2xl bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-200 ring-1 ring-inset ring-emerald-400/25 transition hover:bg-emerald-400/15 hover:text-emerald-100"
-                        >
-                            {{ $item['label'] }}
-                        </a>
-                    @else
-                        <a
-                            href="{{ route($item['route']) }}"
-                            class="rounded-2xl border border-white/10 px-4 py-3 text-sm transition {{ $isActive ? 'bg-white text-slate-950' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}"
-                        >
-                            {{ $item['label'] }}
-                        </a>
-                    @endif
+                    <a
+                        href="{{ route($item['route']) }}"
+                        class="{{ $isGenerate ? 'ui-nav-link ui-nav-generate' : 'ui-nav-link '.($isActive ? 'ui-nav-link-active' : '') }}"
+                    >
+                        {{ $item['label'] }}
+                    </a>
                 @endforeach
 
                 <form method="POST" action="{{ route('logout') }}" class="hidden">
@@ -229,7 +217,7 @@
 
                 <button
                     type="button"
-                    class="rounded-2xl border border-white/10 px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-white/10 hover:text-white"
+                    class="ui-nav-link w-full justify-start"
                     @click="showLogoutModal = true"
                 >
                     Logout
@@ -247,21 +235,21 @@
                     @if ($item['route'] === 'login')
                         <a
                             href="{{ route($item['route']) }}"
-                            class="rounded-2xl border border-white/15 px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-emerald-400/50 hover:bg-white/10 hover:text-white"
+                            class="ui-button ui-button-secondary"
                         >
                             {{ $item['label'] }}
                         </a>
                     @elseif ($item['route'] === 'register')
                         <a
                             href="{{ route($item['route']) }}"
-                            class="rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 px-4 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:from-emerald-300 hover:to-teal-400"
+                            class="ui-button ui-button-primary"
                         >
                             {{ $item['label'] }}
                         </a>
                     @else
                         <a
                             href="{{ route($item['route']) }}"
-                            class="rounded-2xl border border-white/10 px-4 py-3 text-sm transition {{ $isActive ? 'bg-white text-slate-950' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}"
+                            class="ui-nav-link {{ $isActive ? 'ui-nav-link-active' : '' }}"
                         >
                             {{ $item['label'] }}
                         </a>
@@ -288,12 +276,10 @@
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="logout-modal-title"
-                class="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-slate-900/90 shadow-2xl shadow-slate-950/60 ring-1 ring-white/5 backdrop-blur"
+                class="ui-card relative w-full max-w-md"
                 @click.away="showLogoutModal = false"
             >
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent"></div>
-
-                <div class="p-6 sm:p-7">
+                <div class="p-1 sm:p-2">
                     <div class="flex items-start justify-between gap-4">
                         <div class="space-y-2">
                             <p class="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-300/70">
@@ -306,7 +292,7 @@
 
                         <button
                             type="button"
-                            class="rounded-full border border-white/10 px-3 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white"
+                            class="ui-button ui-button-secondary"
                             @click="showLogoutModal = false"
                             aria-label="Close logout confirmation"
                         >
@@ -321,7 +307,7 @@
                     <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
                         <button
                             type="button"
-                            class="inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 focus:ring-offset-2 focus:ring-offset-slate-950"
+                            class="ui-button ui-button-secondary"
                             @click="showLogoutModal = false"
                         >
                             Cancel
@@ -329,7 +315,7 @@
 
                         <button
                             type="button"
-                            class="inline-flex items-center justify-center rounded-full bg-rose-500/15 px-5 py-3 text-sm font-semibold text-rose-200 ring-1 ring-inset ring-rose-400/25 transition hover:bg-rose-500/20 hover:text-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-400/50 focus:ring-offset-2 focus:ring-offset-slate-950"
+                            class="ui-button ui-button-danger"
                             @click="$refs.logoutForm?.submit()"
                         >
                             Log out

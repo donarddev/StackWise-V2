@@ -3,8 +3,13 @@
 ])
 
 @if ($insights)
-    <div class="rounded-2xl border border-white/10 bg-slate-900/40 px-4 py-4 shadow-md shadow-slate-950/20 sm:px-6">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Quick insights</p>
+    <div class="ui-card sw-float sw-card-interactive px-4 py-4 sm:px-6">
+        <div class="flex items-center gap-3">
+            <span class="sw-icon-tile">
+                <x-ui.icon name="chart" />
+            </span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Quick insights</p>
+        </div>
         <div class="mt-3 grid gap-4 sm:grid-cols-3">
             <div class="min-w-0">
                 <p class="text-xs text-slate-400">Most common stack</p>

@@ -1,15 +1,5 @@
-@props([
-    'value',
-    'variant' => 'default',
-])
+@props(['value', 'variant' => null])
 
-@php
-    $labelClasses = match ($variant) {
-        'guest' => 'block text-sm font-medium text-slate-300',
-        default => 'block text-sm font-medium text-gray-700',
-    };
-@endphp
-
-<label {{ $attributes->merge(['class' => $labelClasses]) }}>
+<label {{ $attributes->merge(['class' => 'ui-label']) }}>
     {{ $value ?? $slot }}
 </label>

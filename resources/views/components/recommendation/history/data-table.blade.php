@@ -2,10 +2,10 @@
     'recommendations',
 ])
 
-<div class="hidden overflow-hidden rounded-3xl border border-white/10 bg-slate-900/35 shadow-2xl shadow-slate-950/30 md:block">
+<div class="ui-card hidden overflow-hidden p-0 md:block">
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-white/10 text-left text-sm">
-            <thead class="sticky top-0 z-10 border-b border-white/10 bg-slate-900/95 text-xs uppercase tracking-wider text-slate-400 backdrop-blur">
+        <table class="min-w-full divide-y divide-slate-700 text-left text-sm">
+            <thead class="sticky top-0 z-10 border-b border-slate-700 bg-slate-900/95 text-xs uppercase tracking-wider text-slate-400 backdrop-blur">
                 <tr>
                     <th class="px-4 py-3 font-semibold">Project</th>
                     <th class="px-4 py-3 font-semibold">Type</th>
@@ -17,7 +17,7 @@
                     <th class="px-4 py-3 font-semibold">Action</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-white/10 bg-slate-950/30">
+            <tbody class="divide-y divide-slate-700 bg-slate-950/30">
                 @foreach ($recommendations as $recommendation)
                     @php
                         $stackLine =
@@ -27,7 +27,7 @@
                             ' · '.
                             $recommendation->recommended_sdlc_model;
                     @endphp
-                    <tr class="transition hover:bg-white/[0.04]">
+                    <tr class="transition hover:bg-slate-800/70">
                         <td class="max-w-[14rem] px-4 py-3 align-top">
                             <div class="font-medium text-white">{{ $recommendation->project_name }}</div>
                             <div class="mt-1 break-words text-xs text-slate-500">{{ $stackLine }}</div>
@@ -51,8 +51,7 @@
                         <td class="px-4 py-3 align-top">
                             <x-ui.button-link
                                 :href="route('recommendation.show', $recommendation)"
-                                variant="primary"
-                                class="!px-4 !py-2 !text-xs !shadow-md"
+                                variant="secondary"
                             >
                                 View details
                             </x-ui.button-link>

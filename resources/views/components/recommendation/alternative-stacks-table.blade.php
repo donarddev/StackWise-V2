@@ -1,17 +1,22 @@
 @props(['alternativeStacks', 'title' => 'Alternative Technology Stacks'])
 
-<article class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-slate-950/30">
+<article class="ui-card sw-float sw-card-interactive">
     <div class="flex items-center justify-between gap-4">
-        <div>
+        <div class="flex items-start gap-3">
+            <span class="sw-icon-tile">
+                <x-ui.icon name="columns" />
+            </span>
+            <div>
             <h2 class="text-lg font-semibold text-white">{{ $title }}</h2>
             <p class="mt-1 text-sm text-slate-400">Options that could also fit the project with different trade-offs.</p>
+            </div>
         </div>
         <p class="text-sm text-slate-400">Compared by fit, strength, and limitation</p>
     </div>
 
-    <div class="mt-4 overflow-hidden rounded-2xl border border-white/10">
+    <div class="ui-table-shell mt-4">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-white/10 text-left text-sm text-slate-300">
+            <table class="min-w-full divide-y divide-slate-700 text-left text-sm text-slate-300">
                 <thead class="bg-slate-900/80 text-slate-200">
                     <tr>
                         <th class="px-4 py-3 font-semibold">Language</th>
@@ -21,7 +26,7 @@
                         <th class="px-4 py-3 font-semibold">Limitation</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-white/10 bg-slate-950/40">
+                <tbody class="divide-y divide-slate-700 bg-slate-950/40">
                     @forelse ($alternativeStacks as $alternativeStack)
                         <tr>
                             <td class="px-4 py-3 text-white">{{ $alternativeStack['language'] }}</td>
@@ -32,7 +37,7 @@
                                 <p>{{ $alternativeStack['limitation'] }}</p>
 
                                 @if (! empty($alternativeStack['tradeoffs']))
-                                    <details class="mt-3 rounded-xl border border-white/10 bg-slate-900/60 p-3">
+                                    <details class="ui-inset mt-3">
                                         <summary class="cursor-pointer text-xs font-semibold uppercase tracking-wider text-slate-300">
                                             Trade-offs
                                         </summary>
@@ -57,7 +62,7 @@
                                                 </div>
                                             </div>
 
-                                            <dl class="grid gap-2 rounded-xl border border-white/10 bg-slate-950/40 p-3 text-xs text-slate-200 sm:grid-cols-2">
+                                            <dl class="ui-inset grid gap-2 bg-slate-950/60 text-xs text-slate-200 sm:grid-cols-2">
                                                 <div class="flex items-start justify-between gap-3">
                                                     <dt class="text-slate-400">Scalability</dt>
                                                     <dd class="text-right">{{ $alternativeStack['tradeoffs']['scalability'] ?? '-' }}</dd>

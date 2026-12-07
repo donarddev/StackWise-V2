@@ -21,7 +21,7 @@
     $sizeClass = $sizes[$size] ?? $sizes['md'];
 @endphp
 
-<div {{ $attributes->merge(['class' => "grid place-items-center rounded-full bg-gradient-to-br from-emerald-400/25 via-teal-400/10 to-sky-400/15 ring-1 ring-inset ring-white/10 text-white font-semibold {$sizeClass}"]) }}>
+<div {{ $attributes->merge(['class' => "grid place-items-center rounded-full border border-emerald-400/30 bg-emerald-400/15 font-semibold text-emerald-100 {$sizeClass}"]) }}>
     {{ $initials }}
 </div>
 

@@ -2,8 +2,11 @@
     'hasActiveFilters' => false,
 ])
 
-<div class="rounded-3xl border border-white/10 bg-slate-900/45 px-6 py-14 text-center shadow-xl shadow-slate-950/25">
-    <h2 class="text-xl font-semibold text-white">No recommendation records found</h2>
+<div class="ui-card sw-float sw-card-interactive px-6 py-14 text-center">
+    <span class="sw-icon-tile mx-auto">
+        <x-ui.icon name="inbox" />
+    </span>
+    <h2 class="mt-4 text-xl font-semibold text-white">No recommendation records found</h2>
     <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-400">
         Generate a new recommendation or adjust your filters to view saved project decisions.
     </p>

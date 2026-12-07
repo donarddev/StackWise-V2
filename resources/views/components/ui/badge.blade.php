@@ -4,15 +4,15 @@
 
 @php
     $toneClasses = [
-        'emerald' => 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200',
-        'teal' => 'border-teal-400/20 bg-teal-400/10 text-teal-200',
-        'slate' => 'border-white/10 bg-white/5 text-slate-200',
-        'amber' => 'border-amber-400/20 bg-amber-400/10 text-amber-200',
+        'emerald' => 'border-emerald-400/40 bg-emerald-400/10 text-emerald-100',
+        'teal' => 'border-teal-300/40 bg-teal-400/10 text-teal-100',
+        'slate' => 'border-slate-600 bg-slate-800/80 text-slate-200',
+        'amber' => 'border-amber-300/40 bg-amber-400/10 text-amber-100',
     ];
 
     $badgeClasses = $toneClasses[$tone] ?? $toneClasses['emerald'];
 @endphp
 
-<span {{ $attributes->merge(['class' => 'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium tracking-wide ' . $badgeClasses]) }}>
+<span {{ $attributes->merge(['class' => 'ui-badge '.$badgeClasses]) }}>
     {{ $slot }}
 </span>

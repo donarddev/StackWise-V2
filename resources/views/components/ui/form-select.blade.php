@@ -7,7 +7,7 @@
 <select
     id="{{ $name }}"
     name="{{ $name }}"
-    {{ $attributes->merge(['class' => 'block w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white shadow-sm outline-none transition duration-200 focus:border-teal-400 focus:ring-4 focus:ring-teal-400/10']) }}
+    {{ $attributes->merge(['class' => 'ui-input']) }}
 >
     @if ($placeholder)
         <option value="">{{ $placeholder }}</option>

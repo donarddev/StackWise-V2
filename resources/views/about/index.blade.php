@@ -3,14 +3,13 @@
 @section('title', 'About | StackWise AI')
 
 @section('content')
-    <div class="relative isolate">
-        <div class="absolute inset-x-0 -top-24 -z-10 h-80 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.16),_transparent_55%)] blur-3xl"></div>
-
+    <div>
         <section class="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-8">
             <x-ui.page-header
                 :badge="$hero['badge']"
                 :title="$hero['title']"
                 :description="$hero['description']"
+                icon="info"
             />
 
             <div class="grid gap-4 md:grid-cols-3">
@@ -126,9 +125,8 @@
             </section>
 
             <section class="pb-12">
-                <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40 backdrop-blur sm:p-10">
-                    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.16),_transparent_55%),radial-gradient(circle_at_bottom_right,_rgba(45,212,191,0.12),_transparent_55%)]"></div>
-                    <div class="relative grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                <div class="ui-card sm:p-10">
+                    <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                         <div class="space-y-3">
                             <x-ui.badge tone="teal">Next step</x-ui.badge>
                             <h2 class="text-3xl font-semibold tracking-tight text-white">{{ $cta['title'] }}</h2>

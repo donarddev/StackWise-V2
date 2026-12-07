@@ -42,7 +42,7 @@
         @endphp
         <a
             href="{{ route('documentation.index', $params) }}{{ $hash }}"
-            class="rounded-full px-4 py-2 text-sm font-medium transition {{ $isActive ? 'bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-950/20' : 'border border-white/10 bg-slate-900/50 text-slate-200 hover:border-emerald-400/25 hover:bg-slate-900/80' }}"
+            class="ui-nav-link {{ $isActive ? 'ui-nav-link-active' : '' }}"
         >
             {{ $tab['label'] }}
         </a>

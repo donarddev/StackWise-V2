@@ -10,8 +10,8 @@
         $explanation = $report['explanation'];
     @endphp
 
-    <section class="mx-auto max-w-7xl space-y-8">
-        <div class="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-slate-950/30 lg:flex-row lg:items-end lg:justify-between">
+    <section class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+        <div class="ui-card flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center gap-3">
                     <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Recommendation Details</h1>
@@ -23,11 +23,11 @@
             </div>
 
             <div class="grid gap-3 sm:grid-cols-2 lg:min-w-[24rem]">
-                <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
+                <div class="ui-inset">
                     <p class="text-xs uppercase tracking-wider text-slate-400">Record ID</p>
                     <p class="mt-2 text-2xl font-bold text-white">#{{ $recommendation->id }}</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
+                <div class="ui-inset">
                     <p class="text-xs uppercase tracking-wider text-slate-400">Generated</p>
                     <p class="mt-2 text-2xl font-bold text-white">{{ $recommendation->created_at?->format('M d, Y') }}</p>
                 </div>
@@ -88,16 +88,16 @@
         </div>
 
         <div class="flex flex-wrap gap-3">
-            <a href="{{ route('recommendation.index') }}" class="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+            <a href="{{ route('recommendation.index') }}" class="ui-button ui-button-secondary">
                 Generate Another
             </a>
-            <a href="{{ route('dashboard') }}" class="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+            <a href="{{ route('dashboard') }}" class="ui-button ui-button-secondary">
                 View Dashboard
             </a>
-            <a href="{{ route('recommendation.history') }}" class="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+            <a href="{{ route('recommendation.history') }}" class="ui-button ui-button-secondary">
                 View History
             </a>
-            <a href="#feedback" class="rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300">
+            <a href="#feedback" class="ui-button ui-button-primary">
                 Submit Feedback
             </a>
         </div>

@@ -1,10 +1,15 @@
 @props(['skills', 'title' => 'Skill Gap Analysis'])
 
-<article class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-slate-950/30">
-    <h2 class="text-lg font-semibold text-white">{{ $title }}</h2>
-    <div class="mt-4 overflow-hidden rounded-2xl border border-white/10">
+<article class="ui-card sw-float sw-card-interactive">
+    <div class="flex items-center gap-3">
+        <span class="sw-icon-tile">
+            <x-ui.icon name="academic" />
+        </span>
+        <h2 class="text-lg font-semibold text-white">{{ $title }}</h2>
+    </div>
+    <div class="ui-table-shell mt-4">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-white/10 text-left text-sm text-slate-300">
+            <table class="min-w-full divide-y divide-slate-700 text-left text-sm text-slate-300">
                 <thead class="bg-slate-900/80 text-slate-200">
                     <tr>
                         <th class="px-4 py-3 font-semibold">Skill</th>
@@ -14,7 +19,7 @@
                         <th class="px-4 py-3 font-semibold">Suggestion</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-white/10 bg-slate-950/40">
+                <tbody class="divide-y divide-slate-700 bg-slate-950/40">
                     @forelse ($skills as $skillGap)
                         <tr>
                             <td class="px-4 py-3 text-white">{{ $skillGap['skill'] }}</td>

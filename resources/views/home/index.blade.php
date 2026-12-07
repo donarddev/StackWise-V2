@@ -1,69 +1,91 @@
 <x-app-layout>
     <div class="relative isolate overflow-hidden">
-        <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.18),_transparent_28%),radial-gradient(circle_at_top_right,_rgba(45,212,191,0.14),_transparent_24%),linear-gradient(180deg,_#020617_0%,_#081120_42%,_#020617_100%)]"></div>
-        <div class="absolute left-1/2 top-0 -z-10 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-emerald-400/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.2),_transparent_32%),radial-gradient(circle_at_top_right,_rgba(45,212,191,0.08),_transparent_26%)]"></div>
 
-        <section class="mx-auto max-w-7xl px-4 pb-16 pt-5 sm:px-6 lg:px-8 lg:pb-24 lg:pt-8">
-            <div class="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <section class="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-12">
+            <div class="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
                 <div class="space-y-8">
-                    <x-ui.badge tone="teal">{{ $hero['badge'] }}</x-ui.badge>
+                    <span class="inline-flex items-center rounded-full border border-teal-400/25 bg-teal-400/10 px-3 py-1 text-xs font-medium tracking-wide text-teal-100">
+                        {{ $hero['badge'] }}
+                    </span>
 
                     <div class="space-y-5">
-                        <h1 class="max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[2.85rem] lg:leading-[1.15]">
                             {{ $hero['headline'] }}
                         </h1>
 
-                        <p class="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+                        <p class="text-base leading-7 text-slate-300 sm:text-lg">
                             {{ $hero['description'] }}
                         </p>
                     </div>
 
                     <div class="flex flex-wrap gap-3">
-                        <x-ui.button-link :href="route('recommendation.index')" variant="primary">
+                        <a href="{{ route('recommendation.index') }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-950/25 transition hover:bg-emerald-300">
+                            <x-ui.icon name="sparkles" class="h-4 w-4" />
                             Start Recommendation
-                        </x-ui.button-link>
+                        </a>
 
-                        <x-ui.button-link :href="route('documentation.index')" variant="secondary">
+                        <a href="{{ route('documentation.index') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-slate-900/40 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/20 transition hover:border-emerald-400/30 hover:bg-white/5">
                             Explore Documentation
-                        </x-ui.button-link>
+                        </a>
                     </div>
 
                     <p class="text-sm text-slate-400">
                         {{ $hero['supportingText'] }}
                     </p>
 
-                    <div class="flex flex-wrap gap-3">
+                    <div class="flex flex-wrap gap-2">
                         @foreach ($hero['highlights'] as $highlight)
-                            <x-ui.badge tone="slate">{{ $highlight }}</x-ui.badge>
+                            <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
+                                {{ $highlight }}
+                            </span>
                         @endforeach
                     </div>
                 </div>
 
-                <div class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40 ring-1 ring-inset ring-white/5 backdrop-blur-xl sm:p-8 lg:mt-0">
+                <div class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40 ring-1 ring-inset ring-white/5 backdrop-blur-xl sm:p-8">
                     <div class="flex items-start justify-between gap-4">
                         <div>
-                            <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">Intelligence Overview</p>
-                            <h2 class="mt-2 text-2xl font-semibold text-white">
+                            <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">
+                                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+                                    <x-ui.icon name="cpu" class="h-3.5 w-3.5" />
+                                </span>
+                                Intelligence Overview
+                            </p>
+                            <h2 class="mt-3 text-2xl font-semibold text-white">
                                 {{ $decisionPanel['title'] }}
                             </h2>
                         </div>
 
-                        <x-ui.badge tone="emerald">Live rules</x-ui.badge>
+                        <span class="inline-flex shrink-0 items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-100">
+                            Live rules
+                        </span>
                     </div>
 
-                    <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+                    <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300">
                         {{ $decisionPanel['description'] }}
                     </p>
 
                     <div class="mt-6 grid gap-4 sm:grid-cols-2">
                         @foreach ($decisionPanel['items'] as $item)
-                            <x-ui.feature-card
-                                :title="$item['title']"
-                                :description="$item['description']"
-                                :badge="$item['badge']"
-                                :badge-tone="$item['badgeTone']"
-                                compact
-                            />
+                            <article class="rounded-2xl border border-white/10 bg-slate-950/45 p-4 ring-1 ring-inset ring-white/5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+                                        <x-ui.icon :title="$item['title']" class="h-5 w-5" />
+                                    </span>
+
+                                    <span @class([
+                                        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium',
+                                        'border-emerald-400/30 bg-emerald-400/10 text-emerald-100' => $item['badgeTone'] === 'emerald',
+                                        'border-teal-300/30 bg-teal-400/10 text-teal-100' => $item['badgeTone'] === 'teal',
+                                        'border-slate-500/50 bg-slate-800/70 text-slate-300' => $item['badgeTone'] === 'slate',
+                                        'border-amber-300/30 bg-amber-400/10 text-amber-100' => $item['badgeTone'] === 'amber',
+                                    ])>{{ $item['badge'] }}</span>
+                                </div>
+
+                                <h3 class="mt-4 text-base font-semibold text-white">{{ $item['title'] }}</h3>
+                                <p class="mt-2 text-sm leading-6 text-slate-400">{{ $item['description'] }}</p>
+                            </article>
                         @endforeach
                     </div>
                 </div>
@@ -127,7 +149,7 @@
         </section>
 
         <section class="mx-auto max-w-7xl px-4 py-12 pb-20 sm:px-6 lg:px-8 lg:py-16 lg:pb-24">
-            <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/50 p-6 shadow-2xl shadow-slate-950/35 ring-1 ring-inset ring-white/5 sm:p-8 lg:p-10">
+            <div class="ui-card sm:p-8 lg:p-10">
                 <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                     <div class="max-w-2xl space-y-4">
                         <x-ui.badge tone="teal">Final step</x-ui.badge>

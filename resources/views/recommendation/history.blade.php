@@ -12,7 +12,7 @@
         $hasActiveFilters = $hasActiveFilters ?? false;
     @endphp
 
-    <section class="mx-auto max-w-7xl space-y-8">
+    <section class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <x-recommendation.history.page-hero
             title="Recommendation History"
             description="Review saved stack decisions, compare past recommendations, and reopen complete project reports."

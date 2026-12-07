@@ -4,7 +4,7 @@
     'description' => null,
 ])
 
-<section {{ $attributes->merge(['class' => 'rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/30 ring-1 ring-inset ring-white/5 sm:p-8']) }}>
+<section {{ $attributes->merge(['class' => 'ui-card sm:p-8']) }}>
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div class="space-y-2">
             @if ($step)

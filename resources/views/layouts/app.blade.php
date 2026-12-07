@@ -14,24 +14,13 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased text-slate-100">
+        <body class="app-canvas font-sans text-slate-100 antialiased">
         <div class="relative isolate min-h-screen">
-            <div
-                class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.14),_transparent_32%),radial-gradient(circle_at_top_right,_rgba(45,212,191,0.12),_transparent_28%),linear-gradient(180deg,_#020617_0%,_#081120_45%,_#020617_100%)]"
-                aria-hidden="true"
-            ></div>
-            <div
-                class="pointer-events-none fixed inset-0 z-0 opacity-60
-                    [background-image:linear-gradient(rgba(148,163,184,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.14)_1px,transparent_1px)]
-                    [background-size:44px_44px]
-                    [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.9),rgba(0,0,0,0.35))]
-                aria-hidden="true"
-            ></div>
 
             <x-layout.navbar />
 
             @isset($header)
-                <div class="border-b border-white/10 bg-slate-900/50">
+                <div class="border-b border-slate-700 bg-slate-900/70">
                     <div class="mx-auto max-w-7xl px-4 py-6 text-white sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>

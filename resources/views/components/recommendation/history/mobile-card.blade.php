@@ -8,9 +8,13 @@
         $r->recommended_language.' + '.$r->recommended_framework.' · '.$r->recommended_sdlc_model;
 @endphp
 
-<article class="rounded-2xl border border-white/10 bg-slate-900/50 p-5 shadow-md shadow-slate-950/25 transition hover:border-emerald-400/20">
+<article class="ui-card ui-card-interactive sw-float sw-card-interactive">
     <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="min-w-0">
+        <div class="flex min-w-0 items-start gap-3">
+            <span class="sw-icon-tile">
+                <x-ui.icon name="archive" />
+            </span>
+            <div class="min-w-0">
             <h3 class="text-base font-semibold text-white">{{ $r->project_name }}</h3>
             <p class="mt-1 text-xs text-slate-400">{{ $r->project_type }}</p>
         </div>

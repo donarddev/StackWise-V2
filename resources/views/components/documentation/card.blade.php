@@ -24,10 +24,14 @@
 @endphp
 
 <article
-    class="flex h-full flex-col rounded-2xl border border-white/10 bg-slate-900/45 p-5 shadow-md shadow-slate-950/25 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-400/25 hover:shadow-emerald-950/20"
+    class="ui-card ui-card-interactive sw-float sw-card-interactive flex h-full flex-col"
 >
     <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="min-w-0 space-y-1">
+        <div class="flex min-w-0 items-start gap-3">
+            <span class="sw-icon-tile">
+                <x-ui.icon :name="$kind === 'language' ? 'code' : ($kind === 'framework' ? 'layout' : 'workflow')" />
+            </span>
+            <div class="min-w-0 space-y-1">
             <h3 class="text-lg font-semibold tracking-tight text-white">{{ $item['name'] }}</h3>
             @if ($kind === 'framework' && ! empty($item['related_language']))
                 <p class="text-xs text-slate-400">
@@ -35,6 +39,7 @@
                     <span class="font-medium text-emerald-200/90">{{ $item['related_language'] }}</span>
                 </p>
             @endif
+            </div>
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2">
             <x-ui.badge tone="slate">{{ $categoryLabel }}</x-ui.badge>
@@ -65,7 +70,7 @@
                 <dt class="text-xs font-medium uppercase tracking-wider text-slate-500">Top advantages</dt>
                 <dd class="mt-2 space-y-1.5">
                     @foreach ($topAdvantages as $advantage)
-                        <div class="rounded-lg border border-white/5 bg-slate-950/50 px-3 py-2 text-slate-200">{{ $advantage }}</div>
+                        <div class="ui-inset px-3 py-2 text-slate-200">{{ $advantage }}</div>
                     @endforeach
                 </dd>
             </div>
@@ -107,7 +112,7 @@
             <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Common frameworks</p>
             <div class="mt-2 flex flex-wrap gap-2">
                 @foreach ($item['common_frameworks'] as $fw)
-                    <span class="rounded-full border border-white/10 bg-slate-950/60 px-3 py-1 text-xs text-slate-200">{{ $fw }}</span>
+                    <span class="rounded-full border border-slate-700 bg-slate-950/60 px-3 py-1 text-xs text-slate-200">{{ $fw }}</span>
                 @endforeach
             </div>
         </div>

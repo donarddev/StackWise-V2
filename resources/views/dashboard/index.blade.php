@@ -5,7 +5,7 @@
 @section('content')
     <section class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <div class="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)] lg:items-stretch">
-            <div class="flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-slate-950/30">
+            <div class="ui-card sw-float sw-card-interactive flex flex-col justify-between gap-4">
                 <div class="space-y-3">
                     <p class="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-300/70">Workspace</p>
                     <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -17,16 +17,16 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3">
-                    <a href="{{ route('recommendation.create') }}" class="inline-flex items-center justify-center rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-300">
+                    <a href="{{ route('recommendation.create') }}" class="ui-button ui-button-primary">
                         Generate recommendation
                     </a>
-                    <a href="{{ route('recommendation.history') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/20 transition hover:bg-white/10">
+                    <a href="{{ route('recommendation.history') }}" class="ui-button ui-button-secondary">
                         View history
                     </a>
                 </div>
             </div>
 
-            <aside class="rounded-3xl border border-white/10 bg-slate-900/50 p-6 shadow-2xl shadow-slate-950/30 ring-1 ring-inset ring-white/5">
+            <aside class="ui-card sw-float sw-card-interactive">
                 <div class="flex items-start gap-4">
                     <x-ui.user-avatar :name="auth()->user()->name" size="lg" />
                     <div class="min-w-0">
@@ -43,16 +43,21 @@
                 </div>
 
                 <div class="mt-5 grid gap-2">
-                    <a href="{{ route('profile.edit') }}" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                    <a href="{{ route('profile.edit') }}" class="ui-button ui-button-secondary">
                         Manage profile & settings
                     </a>
                 </div>
             </aside>
         </div>
 
-        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            @foreach ($statistics as $statistic)
-                <x-ui.stat-card :label="$statistic['label']" :value="$statistic['value']" :helper="$statistic['helper']" />
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-12">
+            @foreach ($statistics as $index => $statistic)
+                <x-ui.stat-card
+                    class="{{ $index < 4 ? 'xl:col-span-3' : 'xl:col-span-4' }}"
+                    :label="$statistic['label']"
+                    :value="$statistic['value']"
+                    :helper="$statistic['helper']"
+                />
             @endforeach
         </div>
 

@@ -12,26 +12,26 @@
         $aiEnabled = $aiEnabled ?? false;
     @endphp
 
-    <section class="mx-auto max-w-7xl space-y-8">
+    <section class="mx-auto max-w-7xl space-y-5 px-4 sm:px-6 lg:px-8">
         <x-chatbot.page-hero
             title="Ask the StackWise Assistant"
             description="Get quick guidance about programming languages, frameworks, SDLC models, and project stack recommendations."
             note="{{ $aiEnabled ? 'This assistant is powered by Ollama via API. If the model is offline, you will see an error message instead of a reply.' : 'AI replies are currently disabled. Configure OLLAMA_API_URL and OLLAMA_MODEL to enable Ollama-powered responses.' }}"
         />
 
-        <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-            <div class="flex min-h-0 flex-col rounded-3xl border border-white/10 bg-slate-900/35 p-6 shadow-2xl shadow-slate-950/30">
-                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
-                    <div>
+        <div class="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <div class="ui-card flex min-h-0 flex-col">
+                <div class="border-b border-slate-700 pb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="text-lg font-semibold text-white">Conversation</h2>
-                        <p class="mt-1 text-sm text-slate-400">{{ $aiEnabled ? 'Ollama-powered StackWise Assistant' : 'Ollama not configured (AI disabled)' }}</p>
+                        <x-ui.badge :tone="$aiEnabled ? 'emerald' : 'amber'">{{ $aiEnabled ? 'AI enabled' : 'AI disabled' }}</x-ui.badge>
                     </div>
-                    <x-ui.badge :tone="$aiEnabled ? 'emerald' : 'amber'">{{ $aiEnabled ? 'AI enabled' : 'AI disabled' }}</x-ui.badge>
+                    <p class="mt-1 text-sm text-slate-400">{{ $aiEnabled ? 'Ollama-powered StackWise Assistant' : 'Ollama not configured (AI disabled)' }}</p>
                 </div>
 
                 <div
                     id="chat-messages"
-                    class="mt-5 flex max-h-[min(28rem,70vh)] min-h-[12rem] flex-col gap-4 overflow-y-auto overflow-x-hidden rounded-2xl border border-white/10 bg-slate-950/50 p-4 pr-3 scroll-smooth"
+                    class="ui-inset mt-4 flex max-h-[min(24rem,60vh)] flex-col gap-3 overflow-y-auto overflow-x-hidden pr-3 scroll-smooth"
                     aria-live="polite"
                 >
                     <x-chatbot.chat-bubble role="assistant" :content="$assistantGreeting" />
@@ -43,17 +43,17 @@
                     <div id="chat-bottom" aria-hidden="true"></div>
                 </div>
 
-                <form id="chat-form" method="POST" action="{{ route('chatbot.send') }}" class="mt-6 space-y-4">
+                <form id="chat-form" method="POST" action="{{ route('chatbot.send') }}" class="mt-4 space-y-4 border-t border-slate-700 pt-4">
                     @csrf
 
                     <div>
-                        <label for="chat-message" class="mb-2 block text-sm font-medium text-slate-200">Your message</label>
+                        <label for="chat-message" class="ui-label mb-2">Your message</label>
                         <textarea
                             id="chat-message"
                             name="message"
-                            rows="4"
+                            rows="3"
                             required
-                            class="min-h-[6rem] w-full min-w-0 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+                            class="min-h-[5.5rem] ui-input min-w-0"
                             placeholder="Ask about stacks, SDLC, or StackWise AI recommendations…"
                         >{{ old('message') }}</textarea>
                         @error('message')
@@ -72,31 +72,29 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-3">
-                        <button
-                            type="submit"
-                            class="inline-flex items-center justify-center rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-300"
-                        >
-                            Send message
-                        </button>
-
+                    <div class="flex flex-wrap items-center justify-end gap-3">
                         <button
                             type="submit"
                             formaction="{{ route('chatbot.clear') }}"
                             formnovalidate
-                            class="inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                            class="ui-button ui-button-secondary"
                         >
                             Clear chat
+                        </button>
+                        <button
+                            type="submit"
+                            class="ui-button ui-button-primary"
+                        >
+                            Send message
                         </button>
                     </div>
                 </form>
             </div>
 
-            <div class="space-y-6">
-                <div class="rounded-3xl border border-white/10 bg-slate-900/35 p-6 shadow-2xl shadow-slate-950/30">
-                    <h2 class="text-lg font-semibold text-white">Suggested questions</h2>
-                    <p class="mt-1 text-sm text-slate-400">Tap to send instantly (same as typing and submitting).</p>
-                    <div class="mt-4 space-y-2">
+            <aside class="grid gap-4">
+                <div class="ui-card">
+                    <h2 class="text-base font-semibold text-white">Suggested questions</h2>
+                    <div class="mt-3 grid gap-2">
                         @foreach ($suggestedQuestions as $question)
                             <x-chatbot.suggested-question-button :question="$question" />
                         @endforeach
@@ -104,7 +102,7 @@
                 </div>
 
                 <x-chatbot.capability-panel :items="$assistantCapabilities" />
-            </div>
+            </aside>
         </div>
     </section>
 

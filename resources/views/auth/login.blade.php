@@ -47,19 +47,14 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <label for="remember_me" class="inline-flex cursor-pointer items-center">
-                <input
-                    id="remember_me"
-                    type="checkbox"
-                    class="rounded border-white/20 bg-slate-950/50 text-emerald-400 shadow-sm focus:ring-2 focus:ring-emerald-400/40"
-                    name="remember"
-                >
-                <span class="ms-2 text-sm text-slate-400">{{ __('Remember me') }}</span>
+            <label for="remember_me" class="inline-flex min-h-[44px] cursor-pointer items-center">
+                <x-checkbox id="remember_me" name="remember" />
+                <span class="ms-2 text-sm text-slate-300">{{ __('Remember me') }}</span>
             </label>
 
             @if (Route::has('password.request'))
                 <a
-                    class="text-sm text-slate-400 underline-offset-4 transition hover:text-emerald-300 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:ring-offset-2 focus:ring-offset-slate-900 rounded"
+                    class="inline-flex min-h-[44px] items-center text-sm text-slate-300 underline-offset-4 transition hover:text-emerald-300 hover:underline"
                     href="{{ route('password.request') }}"
                 >
                     {{ __('Forgot your password?') }}
