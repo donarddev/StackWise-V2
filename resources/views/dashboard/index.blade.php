@@ -3,7 +3,9 @@
 @section('title', 'Dashboard | StackWise AI')
 
 @section('content')
-    <section class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+    <x-ui.palette-backdrop />
+
+    <section class="relative z-10 mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <div class="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)] lg:items-stretch">
             <div class="ui-card sw-float sw-card-interactive flex flex-col justify-between gap-4">
                 <div class="space-y-3">

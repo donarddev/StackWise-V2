@@ -3,7 +3,9 @@
 @section('title', 'Recommendation Form | StackWise AI')
 
 @section('content')
-    <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <x-ui.palette-backdrop />
+
+    <section class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <div class="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(20rem,0.85fr)] lg:items-start">
             <div class="space-y-8">
                 <x-ui.page-header

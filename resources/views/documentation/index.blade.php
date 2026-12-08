@@ -9,7 +9,9 @@
         $hasResults = $hasResults ?? true;
     @endphp
 
-    <section class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+    <x-ui.palette-backdrop />
+
+    <section class="relative z-10 mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <x-documentation.page-hero
             title="Explore languages, frameworks, and SDLC models"
             description="Use this guide to understand the technologies and process models that StackWise AI may recommend for your project."

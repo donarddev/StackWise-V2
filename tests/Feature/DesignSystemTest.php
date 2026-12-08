@@ -14,7 +14,8 @@ test('the home page hero uses the decision support landing layout', function () 
         ->assertDontSee('m4 11 8-7 8 7', false)
         ->assertSee('ui-card', false)
         ->assertSee('sw-float', false)
-        ->assertSee('sw-icon-float', false);
+        ->assertSee('sw-icon-float', false)
+        ->assertSee('palette-backdrop', false);
 });
 
 test('the login page uses the shared field and action styles', function () {
@@ -32,6 +33,7 @@ test('the about page stays on the shared canvas', function () {
         ->assertOk()
         ->assertSee('app-canvas', false)
         ->assertSee('ui-card', false)
+        ->assertDontSee('palette-backdrop', false)
         ->assertDontSee('blur-3xl', false);
 });
 
@@ -42,7 +44,8 @@ test('documentation uses the shared card field and action styles', function () {
         ->assertSee('ui-input', false)
         ->assertSee('ui-button-primary', false)
         ->assertSee('ui-nav-link', false)
-        ->assertSee('sw-icon-float', false);
+        ->assertSee('sw-icon-float', false)
+        ->assertSee('palette-backdrop', false);
 });
 
 test('workspace pages use the shared card field and action styles', function () {
@@ -62,7 +65,8 @@ test('workspace pages use the shared card field and action styles', function () 
             ->assertSee('app-canvas', false)
             ->assertSee('ui-card', false)
             ->assertSee('ui-button-primary', false)
-            ->assertSee('ui-button-secondary', false);
+            ->assertSee('ui-button-secondary', false)
+            ->assertSee('palette-backdrop', false);
     }
 });
 

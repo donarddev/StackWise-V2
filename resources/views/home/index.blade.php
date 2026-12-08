@@ -1,11 +1,11 @@
 <x-app-layout>
-    <div class="relative isolate overflow-hidden">
-        <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.2),_transparent_32%),radial-gradient(circle_at_top_right,_rgba(45,212,191,0.08),_transparent_26%)]"></div>
+    <x-ui.palette-backdrop />
 
+    <div class="relative z-10">
         <section class="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-12">
             <div class="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
                 <div class="space-y-8">
-                    <span class="inline-flex items-center rounded-full border border-teal-400/25 bg-teal-400/10 px-3 py-1 text-xs font-medium tracking-wide text-teal-100">
+                    <span class="inline-flex items-center rounded-full border border-teal-400/20 bg-teal-400/10 px-3 py-1 text-xs font-medium tracking-wide text-teal-200">
                         {{ $hero['badge'] }}
                     </span>
 
@@ -25,7 +25,7 @@
                             Start Recommendation
                         </a>
 
-                        <a href="{{ route('documentation.index') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-slate-900/40 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/20 transition hover:border-emerald-400/30 hover:bg-white/5">
+                        <a href="{{ route('documentation.index') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/20 transition hover:border-emerald-400/30 hover:bg-white/10">
                             Explore Documentation
                         </a>
                     </div>
@@ -149,7 +149,7 @@
         </section>
 
         <section class="mx-auto max-w-7xl px-4 py-12 pb-20 sm:px-6 lg:px-8 lg:py-16 lg:pb-24">
-            <div class="ui-card sm:p-8 lg:p-10">
+            <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/50 p-6 shadow-2xl shadow-slate-950/35 ring-1 ring-inset ring-white/5 sm:p-8 lg:p-10">
                 <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                     <div class="max-w-2xl space-y-4">
                         <x-ui.badge tone="teal">Final step</x-ui.badge>
@@ -161,9 +161,9 @@
                         </p>
                     </div>
 
-                    <x-ui.button-link :href="route('recommendation.index')" variant="primary" class="w-full lg:w-auto">
+                    <a href="{{ route('recommendation.index') }}" class="inline-flex w-full items-center justify-center rounded-full bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-300 lg:w-auto">
                         {{ $cta['button'] }}
-                    </x-ui.button-link>
+                    </a>
                 </div>
             </div>
         </section>

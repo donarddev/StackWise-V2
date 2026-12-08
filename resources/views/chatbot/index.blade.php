@@ -12,7 +12,9 @@
         $aiEnabled = $aiEnabled ?? false;
     @endphp
 
-    <section class="mx-auto max-w-7xl space-y-5 px-4 sm:px-6 lg:px-8">
+    <x-ui.palette-backdrop />
+
+    <section class="relative z-10 mx-auto max-w-7xl space-y-5 px-4 sm:px-6 lg:px-8">
         <x-chatbot.page-hero
             title="Ask the StackWise Assistant"
             description="Get quick guidance about programming languages, frameworks, SDLC models, and project stack recommendations."

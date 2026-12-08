@@ -1,16 +1,19 @@
 @props(['roadmap', 'title' => 'Suggested Project Roadmap'])
 
-<article class="ui-card sw-float sw-card-interactive">
-    <div class="flex items-center justify-between gap-4">
-        <div class="flex items-start gap-3">
+<article class="ui-card sw-float sw-card-interactive min-w-0">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="flex min-w-0 items-start gap-3">
             <span class="sw-icon-tile">
                 <x-ui.icon name="map" />
             </span>
-            <div>
-            <h2 class="text-lg font-semibold text-white">{{ $title }}</h2>
-            <p class="mt-1 text-sm text-slate-400">A presentation-friendly delivery plan for the project.</p>
+            <div class="min-w-0">
+                <h2 class="text-lg font-semibold text-white">{{ $title }}</h2>
+                <p class="mt-1 text-sm leading-6 text-slate-400">A presentation-friendly delivery plan for the project.</p>
+            </div>
         </div>
-        <span class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">6 phases</span>
+        <span class="w-fit rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">
+            {{ count($roadmap) }} {{ count($roadmap) === 1 ? 'phase' : 'phases' }}
+        </span>
     </div>
 
     <div class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">

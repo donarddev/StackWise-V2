@@ -11,6 +11,10 @@
         scroll-padding-top: 5rem;
     }
 
+    [x-cloak] {
+        display: none !important;
+    }
+
     body {
         @apply bg-slate-950 font-sans text-slate-100 antialiased;
     }
